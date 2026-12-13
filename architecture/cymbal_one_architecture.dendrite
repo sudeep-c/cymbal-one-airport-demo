@@ -1,0 +1,322 @@
+theme: "gcp-pro"
+renderOrder: nodes-first
+direction: right
+spacing: 24
+
+const GcpBlue = "#1a73e8"
+const GcpGreen = "#1e8e3e"
+const BrandPurple = "#75479c"
+const BrandPink = "#bd3861"
+const EmeraldTeal = "#0d9488"
+const AmberOrange = "#d97706"
+const DarkSlate = "#202124"
+const SubText = "#5f6368"
+const CardBorder = "#dadce0"
+const SurfaceWhite = "#ffffff"
+
+Style @Ghost {
+  fill: transparent, strokeWidth: 0, fontColor: transparent, padding: 0
+}
+
+Style @ArchitectureRoot {
+  fill: "#f8fafd", strokeColor: "#c2d7f5", strokeWidth: 1.5, borderRadius: 16,
+  padding: 22, gap: 20, fontColor: $DarkSlate, fontSize: 21, labelWeight: bold
+}
+
+Style @ChannelZone {
+  fill: "#e8f0fe", strokeColor: "#8ab4f8", strokeWidth: 1.5, borderRadius: 12,
+  padding: 16, gap: 14, fontColor: $DarkSlate, fontSize: 15, labelWeight: bold
+}
+
+Style @AgentZone {
+  fill: "#f3e8fd", strokeColor: "#c084fc", strokeWidth: 1.5, borderRadius: 12,
+  padding: 16, gap: 14, fontColor: $DarkSlate, fontSize: 15, labelWeight: bold
+}
+
+Style @GovernanceZone {
+  fill: "#e6f4ea", strokeColor: "#81c995", strokeWidth: 1.5, borderRadius: 12,
+  padding: 16, gap: 14, fontColor: $DarkSlate, fontSize: 15, labelWeight: bold
+}
+
+Style @EventBusZone {
+  fill: "#e0f7fa", strokeColor: "#4dd0e1", strokeWidth: 1.5, borderRadius: 12,
+  padding: 16, gap: 16, fontColor: $DarkSlate, fontSize: 15, labelWeight: bold
+}
+
+Style @SystemsZone {
+  fill: "#fef7e0", strokeColor: "#fde293", strokeWidth: 1.5, borderRadius: 12,
+  padding: 16, gap: 14, fontColor: $DarkSlate, fontSize: 15, labelWeight: bold
+}
+
+Style @PurpleSubGroup {
+  fill: "#e9d5ff", strokeColor: "#a855f7", strokeWidth: 1, borderRadius: 10,
+  padding: 12, gap: 10, fontColor: $DarkSlate, fontSize: 13, labelWeight: bold
+}
+
+Style @GreenSubGroup {
+  fill: "#ceead6", strokeColor: "#68b88e", strokeWidth: 1, borderRadius: 10,
+  padding: 12, gap: 10, fontColor: $DarkSlate, fontSize: 13, labelWeight: bold
+}
+
+Style @ProductCard {
+  width: 186, height: 58,
+  fill: $SurfaceWhite, strokeColor: $CardBorder, strokeWidth: 1, borderRadius: 8,
+  fontColor: $DarkSlate, subFontColor: $SubText,
+  fontSize: 13.5, subFontSize: 11, labelWeight: bold,
+  textAlign: "left", textVAlign: "middle",
+  iconPosition: "left", iconSize: 26, padding: 10, shadow: true
+}
+
+Style @HeroCard {
+  base: @ProductCard,
+  width: 236, height: 62, strokeColor: $BrandPurple, strokeWidth: 2,
+  fontSize: 14.5, subFontSize: 11.5, iconSize: 28, padding: 12
+}
+
+Style @GateHubCard {
+  base: @ProductCard,
+  width: 236, height: 62, strokeColor: $GcpGreen, strokeWidth: 2,
+  fontSize: 14.5, subFontSize: 11.5, iconSize: 28, padding: 12
+}
+
+Zone @CymbalOneRoot {
+  title: "Cymbal One — Agentic Airport & Dwell-Time Architecture"
+  subtitle: "Powered by Google Gemini Multi-Agent Orchestration, Live Voice & Real-Time Terminal Systems"
+  style: @ArchitectureRoot
+  layout: matrix
+  cols: 4
+  sizes: ["0.78fr", "1.22fr", "1.22fr", "0.78fr"]
+  areas: [
+    "channels  agents  guardrails  systems",
+    "channels  bus     bus         systems"
+  ]
+  gap: 24
+  align: "stretch"
+
+  Zone @Z1_Channels {
+    area: "channels"
+    title: "1. Traveler & Ops Channels"
+    subtitle: "App, WhatsApp, Voice & Command"
+    style: @ChannelZone
+    layout: column, gap: 16, align: center, justify: center
+    [mobile_app: "Cymbal One App" | "PWA & 3D Wayfinder"] {
+      style: @ProductCard, icon: "Smartphone",
+      description: "Traveler mobile experience with live dwell countdown, interactive 3D indoor terminal map, QR pass wallet, and per-item approval controls."
+    }
+    [whatsapp_ch: "WhatsApp Channel" | "Pre-Arrival & Divert"] {
+      style: @ProductCard, icon: "MessageSquare",
+      description: "Verified Cymbal One Official WhatsApp channel delivering pre-arrival queue alerts, lounge diversion passes, comfort vouchers, and Share Your Cart links."
+    }
+    [voice_vision: "Gemini Live Voice" | "Voice & Snap Vision"] {
+      style: @ProductCard, icon: "Mic",
+      description: "Natural Indian English and Hinglish hands-free voice concierge plus camera scanning for boarding passes and Duty-Free gift matching."
+    }
+    [ops_console: "Terminal Command" | "Ops & Supply Console"] {
+      style: @ProductCard, icon: "Users",
+      description: "Terminal manager dashboard monitoring lounge wait times, F&B throughput, live passenger sentiment, and dynamic perishable/retail stock triggers."
+    }
+  }
+
+  Zone @Z2_GeminiAgents {
+    area: "agents"
+    title: "2. Google Gemini Agents"
+    subtitle: "Intent Planning & Domain Specialists"
+    style: @AgentZone
+    layout: column, gap: 16, align: center
+
+    [gemini_orch: "Gemini Orchestrator" | "Intent & Plan Engine"] {
+      style: @HeroCard, icon: "Gemini",
+      description: "Primary Google Gemini Agent coordinating real-time passenger context, multimodal understanding, and multi-system recovery plans."
+    }
+
+    Zone @SpecialistAgents {
+      title: "Domain Specialist Gemini Agents"
+      style: @PurpleSubGroup
+      layout: matrix, cols: 2, gap: 10, align: center
+      [ops_agent: "Flight & Dwell" | "Delays, Gates & Map"] {
+        style: @ProductCard, width: 176, icon: "Agents",
+        description: "Monitors schedule changes, gate moves, security queue spikes, dwell margins, and step-free 3D indoor wayfinding routes."
+      }
+      [concierge_agent: "Lounge & Assist" | "Lounge, Escort & Valet"] {
+        style: @ProductCard, width: 176, icon: "Agents",
+        description: "Manages Cymbal Lounge capacity, Priority Assist wheelchair/buggy escorts, Fast-Track lanes, and Airport Valet bundles."
+      }
+      [retail_agent: "Duty-Free & Dining" | "Share Cart & F&B"] {
+        style: @ProductCard, width: 176, icon: "Agents",
+        description: "Handles visual gift matching, family Share Your Cart sync, Indian customs validation, and dynamic boarding-gate meal rerouting."
+      }
+      [supply_ops_agent: "Ops & Supply" | "Playbooks & Pricing"] {
+        style: @ProductCard, width: 176, icon: "Agents",
+        description: "Triggers terminal decongestion playbooks, zero-waste perishable flash discounts, and personalized wishlist restock alerts."
+      }
+    }
+  }
+
+  Zone @Z3_Guardrails {
+    area: "guardrails"
+    title: "3. Trust, Approval & Policy"
+    subtitle: "HITL Confirmation, Card Perks & Safety"
+    style: @GovernanceZone
+    layout: column, gap: 16, align: center
+
+    [hitl_gate: "HITL Approval Gate" | "Select & 1-Tap Confirm"] {
+      style: @GateHubCard, icon: "ShieldCheck",
+      description: "Strict two-tier execution policy: read-only checks run automatically, while all bookings, charges, and points burns require explicit traveler approval."
+    }
+
+    Zone @PolicyControls {
+      title: "Entitlements, Safety & Observability"
+      style: @GreenSubGroup
+      layout: matrix, cols: 2, gap: 10, align: center
+      [card_perks: "Rewards & Perks" | "Co-Brand Card & Pts"] {
+        style: @ProductCard, width: 176, icon: "Award",
+        description: "Auto-applies complimentary lounge visits, Priority Assist vouchers, valet perks, and live Cymbal Points burn/earn calculations."
+      }
+      [customs_guard: "Safety & Customs" | "₹50k / 2L Validation"] {
+        style: @ProductCard, width: 176, icon: "ModelArmor",
+        description: "Enforces prompt safety, PII protection, and real-time Duty-Free customs allowance checks before cart checkout."
+      }
+      [api_gateway: "Enterprise Gateway" | "Auth & Rate Limits"] {
+        style: @ProductCard, width: 176, icon: "Apigee",
+        description: "Unified API mediation connecting mobile, WhatsApp, and terminal operations securely to downstream airport services."
+      }
+      [telemetry_obs: "Live Trace & Audit" | "Action & CSAT Logs"] {
+        style: @ProductCard, width: 176, icon: "CloudMonitoring",
+        description: "Streams real-time agent reasoning steps, approval audit trails, and live passenger CSAT recovery metrics."
+      }
+    }
+  }
+
+  Zone @Z4_EventMemory {
+    area: "bus"
+    title: "4. Real-Time Event Bus & Contextual Memory"
+    subtitle: "Sub-Second Signal Ingestion, Live Trip Sync & Demand Analytics"
+    style: @EventBusZone
+    layout: row, gap: 16, align: center, justify: center
+    [event_bus: "Live Event Bus" | "Flight & Queue Stream"] {
+      style: @ProductCard, width: 184, icon: "PubSub",
+      description: "Event-driven bus streaming flight delays, gate changes, security queue spikes, and kitchen stock shifts to wake Gemini Agents proactively."
+    }
+    [state_cache: "Session & Trip State" | "Real-Time Sync Store"] {
+      style: @ProductCard, width: 184, icon: "Memorystore",
+      description: "Low-latency shared state synchronizing active QR passes, pending approvals, and indoor wayfinding across app and WhatsApp."
+    }
+    [profile_store: "Traveler Graph" | "History, Tier & Cart"] {
+      style: @ProductCard, width: 184, icon: "Spanner",
+      description: "Consistent store holding loyalty tiers, prior trip habits (e.g., regular coffee order), family share-cart links, and digital vouchers."
+    }
+    [analytics_lake: "Sentiment & Demand" | "Wait & Waste Signals"] {
+      style: @ProductCard, width: 184, icon: "BigQuery",
+      description: "Real-time analytical layer tracking lounge wait times, F&B prep backlogs, passenger sentiment scores, and perishable expiry windows."
+    }
+  }
+
+  Zone @Z5_EnterpriseSystems {
+    area: "systems"
+    title: "5. Airport & Retail Systems"
+    subtitle: "Live Operational Feeds & Dispatch"
+    style: @SystemsZone
+    layout: column, gap: 16, align: center, justify: center
+    [flight_ops_sys: "Flight Operations" | "Gates, Delays & Queues"] {
+      style: @ProductCard, icon: "Globe",
+      description: "Core airport schedule, gate reassignment, biometric lane wait time, and boarding call telemetry feeds."
+    }
+    [lounge_escort_sys: "Lounge & Escort Ops" | "Capacity, Buggy & Valet"] {
+      style: @ProductCard, icon: "Users",
+      description: "Live East/West lounge occupancy, Priority Assist escort officer dispatch, wheelchair/buggy fleet, and valet bay management."
+    }
+    [dutyfree_sys: "Duty-Free Inventory" | "Catalog & Restock Feed"] {
+      style: @ProductCard, icon: "ShoppingBag",
+      description: "Terminal retail stock levels, wishlist restock alerts, express pickup slot reservation, and cold-hold order fulfillment."
+    }
+    [fnb_kitchen_sys: "Airside Kitchens" | "Prep SLA & Fresh Stock"] {
+      style: @ProductCard, icon: "Utensils",
+      description: "Outlet kitchen prep queues, boarding-gate runner dispatch, and perishable fresh-batch expiry tracking."
+    }
+  }
+}
+
+// Planar Left-to-Right & Vertical Wiring (Zero Cross-Column Jumps!)
+[Z1_Channels] <--> [Z2_GeminiAgents] {
+  color: $GcpBlue, strokeWidth: 2.2, sourceAnchor: "right", targetAnchor: "left", curve: "step",
+  label: "App / WA / Voice", labelRatio: 0.50
+}
+[ops_console] --> [event_bus] {
+  color: $BrandPurple, strokeWidth: 1.8, sourceAnchor: "right", targetAnchor: "left", curve: "step",
+  label: "Playbooks", labelRatio: 0.50
+}
+
+// Internal Zone Bridges
+[gemini_orch] --> [SpecialistAgents] {
+  color: $BrandPurple, strokeWidth: 2, sourceAnchor: "bottom", targetAnchor: "top", curve: "step",
+  label: "Delegate", labelRatio: 0.50
+}
+[gemini_orch] <--> [hitl_gate] {
+  color: $GcpGreen, strokeWidth: 2.2, sourceAnchor: "right", targetAnchor: "left", curve: "step",
+  label: "Plan & Approve", labelRatio: 0.50
+}
+[hitl_gate] --> [PolicyControls] {
+  color: $GcpGreen, strokeWidth: 2, sourceAnchor: "bottom", targetAnchor: "top", curve: "step",
+  label: "Enforce", labelRatio: 0.50
+}
+
+// Vertical Monotonic Drops to Shared Bus & Memory
+[SpecialistAgents] <--> [event_bus] {
+  color: $EmeraldTeal, strokeWidth: 2, sourceAnchor: "bottom", targetAnchor: "top", curve: "step",
+  label: "Live Signals", labelRatio: 0.50
+}
+[SpecialistAgents] <--> [state_cache] {
+  color: $GcpBlue, strokeWidth: 2, sourceAnchor: "bottom", targetAnchor: "top", curve: "step",
+  label: "Trip & QR", labelRatio: 0.50
+}
+[PolicyControls] <--> [profile_store] {
+  color: $BrandPurple, strokeWidth: 2, sourceAnchor: "bottom", targetAnchor: "top", curve: "step",
+  label: "Perks & Cart", labelRatio: 0.50
+}
+[PolicyControls] <--> [analytics_lake] {
+  color: $AmberOrange, strokeWidth: 2, sourceAnchor: "bottom", targetAnchor: "top", curve: "step",
+  label: "CSAT & Stock", labelRatio: 0.50
+}
+
+// Right-Side Fulfillment & Telemetry Connectors
+[Z3_Guardrails] --> [Z5_EnterpriseSystems] {
+  color: $GcpGreen, strokeWidth: 2.2, sourceAnchor: "right", targetAnchor: "left", curve: "step",
+  label: "Dispatch QR", labelRatio: 0.50
+}
+[Z4_EventMemory] <--> [Z5_EnterpriseSystems] {
+  color: $EmeraldTeal, strokeWidth: 2.2, sourceAnchor: "right", targetAnchor: "left", curve: "step",
+  label: "Live Ops Sync", labelRatio: 0.50
+}
+
+// Interactive Animated Scenarios for All 3 Journeys
+animation "Act 1: Delay Recovery & Lounge Diversion" {
+  loop: false
+  step 1: [Z4_EventMemory] -> [Z5_EnterpriseSystems] { reverse: true, packet: "+90m Delay & Gate 72 signal", color: "#d97706" }
+  step 2: [SpecialistAgents] -> [event_bus] { reverse: true, packet: "Wake Flight & Dwell Agent", color: "#0d9488" }
+  step 3: [gemini_orch] -> [hitl_gate] { packet: "Draft 3-service recovery plan (₹0)", color: "#75479c" }
+  step 4: [Z1_Channels] -> [Z2_GeminiAgents] { packet: "Rohan taps Approve (3) in Cymbal One", color: "#1a73e8" }
+  step 5: [Z3_Guardrails] -> [Z5_EnterpriseSystems] { packet: "Extend Lounge, Shift Retail & Reroute F&B", color: "#1e8e3e" }
+  step 6: [ops_console] -> [event_bus] { packet: "Manager executes West Wing 41% playbook", color: "#75479c" }
+  step 7: [Z1_Channels] -> [Z2_GeminiAgents] { reverse: true, packet: "Push WhatsApp diversion & 3D map", color: "#1e8e3e" }
+}
+
+animation "Act 2: Pre-Arrival Surge & Zero-Waste Offer" {
+  loop: false
+  step 1: [Z4_EventMemory] -> [Z5_EnterpriseSystems] { reverse: true, packet: "38m Security Surge at AMD T1", color: "#dc2626" }
+  step 2: [SpecialistAgents] -> [event_bus] { reverse: true, packet: "Detect Vikram 18m out in cab", color: "#0d9488" }
+  step 3: [Z1_Channels] -> [Z2_GeminiAgents] { reverse: true, packet: "Ping WhatsApp Fast-Track alert", color: "#1e8e3e" }
+  step 4: [Z1_Channels] -> [Z2_GeminiAgents] { packet: "Uncheck coffee & Approve (1) Fast-Track", color: "#1a73e8" }
+  step 5: [Z3_Guardrails] -> [Z5_EnterpriseSystems] { packet: "Dispatch Escort #08 to Entry Gate 2", color: "#1e8e3e" }
+  step 6: [Z4_EventMemory] -> [Z5_EnterpriseSystems] { reverse: true, packet: "Kitchen batch expiring in 55m", color: "#d97706" }
+  step 7: [Z1_Channels] -> [Z2_GeminiAgents] { reverse: true, packet: "Push 35% zero-waste flash offer", color: "#bd3861" }
+}
+
+animation "Act 3: Live Voice, Vision & Share Cart" {
+  loop: false
+  step 1: [Z1_Channels] -> [Z2_GeminiAgents] { packet: "Priya speaks (en-IN): Wheelchair + 3x Lounge", color: "#bd3861" }
+  step 2: [gemini_orch] -> [hitl_gate] { packet: "Apply ₹10,700 Co-Brand card perks", color: "#1e8e3e" }
+  step 3: [hitl_gate] -> [PolicyControls] { packet: "Verify quotas & ₹50k customs limit", color: "#1e8e3e" }
+  step 4: [Z3_Guardrails] -> [Z5_EnterpriseSystems] { packet: "Dispatch Wheelchair Escort + 3 passes", color: "#1a73e8" }
+  step 5: [Z1_Channels] -> [Z2_GeminiAgents] { packet: "Snap perfume photo -> Match Jo Malone", color: "#75479c" }
+  step 6: [PolicyControls] -> [profile_store] { packet: "Sync WhatsApp Share Cart with Ananya", color: "#bd3861" }
+}

@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+  code, pre, .font-mono {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+}
+
+/* Authentic Cymbal One Brand Gradients */
+.cymbal-gradient {
+  background: linear-gradient(135deg, #0B74B0 0%, #5B50A0 48%, #BD3861 100%);
+}
+
+.cymbal-gradient-soft {
+  background: linear-gradient(135deg, rgba(11, 116, 176, 0.1) 0%, rgba(117, 71, 156, 0.12) 52%, rgba(189, 56, 97, 0.1) 100%);
+}
+
+.cymbal-text-gradient {
+  background: linear-gradient(135deg, #0B74B0 0%, #75479C 52%, #BD3861 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.cymbal-card-gradient {
+  background: linear-gradient(135deg, #0A2E5C 0%, #4C2A78 55%, #8F254E 100%);
+}
+
+/* Mobile viewport scrollbar suppression */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Subtle pulsing border for active system updates */
+@keyframes systemPulse {
+  0% { box-shadow: 0 0 0 0 rgba(189, 56, 97, 0.55); border-color: rgba(189, 56, 97, 0.9); }
+  70% { box-shadow: 0 0 0 10px rgba(189, 56, 97, 0); border-color: rgba(11, 116, 176, 0.7); }
+  100% { box-shadow: 0 0 0 0 rgba(11, 116, 176, 0); }
+}
+
+.animate-system-pulse {
+  animation: systemPulse 1.3s ease-out;
+}
+
+@keyframes voiceWave {
+  0%, 100% { transform: scaleY(0.32); }
+  50% { transform: scaleY(1); }
+}
+
+.voice-bar {
+  animation: voiceWave 0.9s ease-in-out infinite;
+}

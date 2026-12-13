@@ -1,0 +1,9 @@
+{
+  "name": "Cymbal One — Agentic Airport Companion",
+  "short_name": "Cymbal One",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F5F6FA",
+  "theme_color": "#0B74B0",
+  "description": "Google Gemini-powered agentic airport & dwell-time companion for Cymbal Airports."
+}

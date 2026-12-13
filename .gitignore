@@ -1,0 +1,24 @@
+# Dependencies & Build Artifacts
+node_modules/
+frontend/node_modules/
+frontend/dist/
+frontend/tsconfig.tsbuildinfo
+**/__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.env.local
+
+# Recorded Demo Videos & Local Scratch Outputs
+*.mp4
+videos/
+.DS_Store
+
+# Internal renderer bundle (SVG vector & .dendrite DSL are tracked cleanly)
+frontend/public/cymbal_one_architecture.html
+
+# Legacy pre-rebrand drafts
+DECK_NARRATIVE.md
+DEMO_SCRIPT_AND_JOURNEYS.md
+STAGE_SCRIPT_10MIN.md
